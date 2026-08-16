@@ -1,0 +1,37 @@
+[
+  {
+    "file": "/samples/border-collie-liver-portrait.jpg",
+    "title": "Border Collie",
+    "author": "John Haslam",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Border_Collie_liver_portrait.jpg"
+  },
+  {
+    "file": "/samples/siberian-husky-pho.jpg",
+    "title": "Siberian Husky",
+    "author": "Per Harald Olsen",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Siberian_Husky_pho.jpg"
+  },
+  {
+    "file": "/samples/jack-russell-terrier-1.jpg",
+    "title": "Jack Russell Terrier",
+    "author": "Plank",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jack_Russell_Terrier_1.jpg"
+  },
+  {
+    "file": "/samples/yellowlabradorlooking-new.jpg",
+    "title": "Yellow Labrador",
+    "author": "Djmirko",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:YellowLabradorLooking_new.jpg"
+  },
+  {
+    "file": "/samples/golden-retriever-dukedestiny01-drvd.jpg",
+    "title": "Golden Retriever",
+    "author": "Janneke Vreugdenhil",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Golden_Retriever_Dukedestiny01_drvd.jpg"
+  }
+]
