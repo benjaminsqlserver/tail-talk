@@ -19,7 +19,7 @@ const clean = (v: string | undefined) =>
     ? undefined
     : (v.codePointAt(0) === 0xfeff ? v.slice(1) : v).trim();
 
-const MODEL = clean(process.env.GEMINI_MODEL) || "gemini-3.7-flash";
+const MODEL = clean(process.env.GEMINI_MODEL) || "gemini-3.6-flash";
 
 /**
  * Gemini returns 503 UNAVAILABLE when a model is congested, and it happens often
@@ -28,7 +28,7 @@ const MODEL = clean(process.env.GEMINI_MODEL) || "gemini-3.7-flash";
  * nothing but a little latency.
  */
 const MODEL_CHAIN = [
-  ...new Set([MODEL, "gemini-3.6-flash", "gemini-3-flash-preview"]),
+  ...new Set([MODEL, "gemini-3-flash-preview", "gemini-3.7-flash"]),
 ];
 const ATTEMPTS_PER_MODEL = 2;
 const BACKOFF_MS = 700;
