@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0b0a09;
+  --panel: #17150f;
+  --panel-2: #1f1c15;
+  --line: #322c20;
+  --ink: #f5efe3;
+  --muted: #a99e88;
+  --accent: #f0a03c;
+  --accent-soft: #f0a03c22;
+  --good: #6fbf73;
+  --warn: #e8b73a;
+  --bad: #e2603f;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background:
+    radial-gradient(900px 500px at 78% -10%, #f0a03c14, transparent 65%),
+    radial-gradient(700px 420px at 8% 0%, #6fbf7310, transparent 60%), var(--bg);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes sniff {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  25% {
+    transform: translateX(-3px) rotate(-6deg);
+  }
+  75% {
+    transform: translateX(3px) rotate(6deg);
+  }
+}
+
+.sniff {
+  animation: sniff 1.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .sniff {
+    animation: none;
+  }
+}
