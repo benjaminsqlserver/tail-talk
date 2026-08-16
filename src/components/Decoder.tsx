@@ -13,6 +13,7 @@ const STAGES = [
   "Reading ears, eyes and mouth…",
   "Checking the stress ladder…",
   "Writing it up…",
+  "Gemini is under load — still trying…",
 ];
 
 export function Decoder() {
@@ -26,8 +27,10 @@ export function Decoder() {
 
   const inputRef = useRef<HTMLInputElement>(null);
   const objectUrl = useRef<string | null>(null);
+  const lastRequest = useRef<{ body: FormData; previewUrl: string } | null>(null);
 
   const run = useCallback(async (body: FormData, previewUrl: string) => {
+    lastRequest.current = { body, previewUrl };
     setBusy(true);
     setError(null);
     setAnalysis(null);
@@ -162,9 +165,20 @@ export function Decoder() {
       {error && (
         <div
           role="alert"
-          className="rounded-2xl border border-[#e2603f55] bg-[#e2603f14] p-4 text-sm text-[var(--bad)]"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e2603f55] bg-[#e2603f14] p-4 text-sm text-[var(--bad)]"
         >
-          {error}
+          <span>{error}</span>
+          <button
+            type="button"
+            onClick={() => {
+              const r = lastRequest.current;
+              if (r) void run(r.body, r.previewUrl);
+            }}
+            disabled={busy}
+            className="rounded-lg border border-[#e2603f55] px-3 py-1.5 font-medium transition hover:bg-[#e2603f22] disabled:opacity-50"
+          >
+            Try again
+          </button>
         </div>
       )}
 

@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { NextResponse } from "next/server";
-import { analyseDogPhoto } from "@/lib/gemini";
+import { ModelBusyError, analyseDogPhoto } from "@/lib/gemini";
 import samples from "@/data/samples.json";
 
 export const runtime = "nodejs";
@@ -49,6 +49,10 @@ export async function POST(req: Request) {
     const analysis = await analyseDogPhoto(base64, mimeType);
     return NextResponse.json(analysis);
   } catch (err) {
+    // Congestion is temporary and worth retrying, so say so plainly instead of
+    // implying the photo was the problem.
+    if (err instanceof ModelBusyError) return fail(err.message, 503);
+
     const message = err instanceof Error ? err.message : "Unknown error.";
     // Surface the missing-key case verbatim; it is the one error the user can fix.
     if (message.includes("GEMINI_API_KEY")) return fail(message, 500);
