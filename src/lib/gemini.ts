@@ -8,12 +8,23 @@ import {
   responseSchema,
 } from "./analysis";
 
-const MODEL = process.env.GEMINI_MODEL ?? "gemini-3.7-flash";
+/**
+ * Env vars set through a dashboard or a shell pipeline routinely arrive with a
+ * stray BOM or trailing newline. The key goes straight into an HTTP header, where
+ * a BOM throws an opaque "Cannot convert argument to a ByteString" — so scrub it
+ * here rather than debugging it again from a 502.
+ */
+const clean = (v: string | undefined) =>
+  v === undefined
+    ? undefined
+    : (v.codePointAt(0) === 0xfeff ? v.slice(1) : v).trim();
+
+const MODEL = clean(process.env.GEMINI_MODEL) || "gemini-3.7-flash";
 
 let client: GoogleGenAI | null = null;
 
 function getClient() {
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = clean(process.env.GEMINI_API_KEY);
   if (!apiKey) {
     throw new Error(
       "GEMINI_API_KEY is not set. Add it to .env.local — get a free key at https://aistudio.google.com/apikey",
