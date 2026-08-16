@@ -4,7 +4,9 @@
 
 Upload a photo of a dog and Gemini walks the whole body — ears, eyes, mouth, tail, posture, weight, hackles — then checks every rung of the canine *ladder of aggression* and tells you what to do next.
 
-Built for the [DEV Weekend Challenge: Dog Days Edition](https://dev.to/devteam/join-our-dev-weekend-challenge-dog-days-edition-1000-in-prizes-across-five-winners-submissions-1g4i) · **Best use of Google AI**
+**🔗 Live demo: [tail-talk-rosy.vercel.app](https://tail-talk-rosy.vercel.app)**
+
+Built for the [DEV Weekend Challenge: Dog Days Edition](https://dev.to/challenges/weekend-2026-08-13) · **Best use of Google AI**
 
 ---
 
